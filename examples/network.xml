@@ -1,0 +1,18 @@
+<config>
+  <dict>
+    <entry name="network">
+      <dict>
+        <entry name="timeout">
+          <number>0.75</number>
+        </entry>
+        <entry name="retry_delays">
+          <array>
+            <number>0.75</number>
+            <number>1.75</number>
+            <number>2.75</number>
+          </array>
+        </entry>
+      </dict>
+    </entry>
+  </dict>
+</config>

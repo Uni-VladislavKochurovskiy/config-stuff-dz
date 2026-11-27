@@ -1,0 +1,28 @@
+<config>
+  <dict>
+    <entry name="greenhouse">
+      <dict>
+        <entry name="bed">
+          <dict>
+            <entry name="width">
+              <number>3.5</number>
+            </entry>
+            <entry name="length">
+              <number>4.25</number>
+            </entry>
+          </dict>
+        </entry>
+        <entry name="sensor_heights">
+          <array>
+            <number>0.5</number>
+            <number>1.25</number>
+            <number>2</number>
+          </array>
+        </entry>
+        <entry name="sample_period">
+          <number>4</number>
+        </entry>
+      </dict>
+    </entry>
+  </dict>
+</config>

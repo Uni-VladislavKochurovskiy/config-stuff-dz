@@ -4,6 +4,9 @@ FLEX ?= flex
 BUILD := build
 CONFIG := $(BUILD)/config
 OBJECTS := $(BUILD)/parser.o $(BUILD)/lexer.o
+VALID := tests/syntax examples/network examples/greenhouse
+INVALID := bad-syntax bad-postfix unknown-constant duplicate-constant duplicate-key \
+           invalid-number non-numeric missing-separator
 
 .PHONY: all run test clean
 
@@ -28,15 +31,18 @@ run: $(CONFIG)
 	@$(CONFIG)
 
 test: $(CONFIG)
-	$(CONFIG) < tests/syntax.cfg > $(BUILD)/syntax.xml
-	diff -u tests/syntax.xml $(BUILD)/syntax.xml
-	! $(CONFIG) < tests/bad-syntax.cfg > $(BUILD)/bad.xml 2> $(BUILD)/bad.err
-	test ! -s $(BUILD)/bad.xml
-	grep -q '^2:6: syntax error' $(BUILD)/bad.err
-
-	! $(CONFIG) < tests/unknown-constant.cfg > $(BUILD)/bad.xml 2> $(BUILD)/bad.err
-	test ! -s $(BUILD)/bad.xml
-	grep -qx '2:3: unknown constant: missing' $(BUILD)/bad.err
+	for sample in $(VALID); do \
+		$(CONFIG) < $$sample.cfg > $(BUILD)/result.xml && \
+		diff -u $$sample.xml $(BUILD)/result.xml || exit 1; \
+	done
+	for sample in $(INVALID); do \
+		if $(CONFIG) < tests/$$sample.cfg > $(BUILD)/bad.xml 2> $(BUILD)/bad.err; then \
+			echo "expected failure: $$sample"; exit 1; \
+		fi; \
+		if test -s $(BUILD)/bad.xml || ! grep -Fq -f tests/$$sample.err $(BUILD)/bad.err; then \
+			echo "unexpected result: $$sample"; cat $(BUILD)/bad.err; exit 1; \
+		fi; \
+	done
 
 clean:
 	rm -rf $(BUILD)

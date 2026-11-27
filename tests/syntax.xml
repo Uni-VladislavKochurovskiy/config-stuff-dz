@@ -13,10 +13,22 @@
         </dict>
         <array>
         </array>
+        <dict>
+          <entry name="first">
+            <number>0.75</number>
+          </entry>
+          <entry name="second">
+            <number>0.125</number>
+          </entry>
+        </dict>
       </array>
     </entry>
     <entry name="total">
       <number>2.5</number>
     </entry>
+    <entry name="named">
+      <number>0.81</number>
+    </entry>
   </dict>
+  <number>0</number>
 </config>
