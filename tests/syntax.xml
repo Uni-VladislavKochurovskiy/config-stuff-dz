@@ -1,0 +1,22 @@
+<config>
+  <dict>
+    <entry name="_array">
+      <array>
+        <number>0.25</number>
+        <number>1.5</number>
+        <number>0.75</number>
+      </array>
+    </entry>
+    <entry name="_empty">
+      <array>
+        <dict>
+        </dict>
+        <array>
+        </array>
+      </array>
+    </entry>
+    <entry name="total">
+      <number>2.5</number>
+    </entry>
+  </dict>
+</config>

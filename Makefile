@@ -28,10 +28,15 @@ run: $(CONFIG)
 	@$(CONFIG)
 
 test: $(CONFIG)
-	$(CONFIG) < tests/syntax.cfg
+	$(CONFIG) < tests/syntax.cfg > $(BUILD)/syntax.xml
+	diff -u tests/syntax.xml $(BUILD)/syntax.xml
 	! $(CONFIG) < tests/bad-syntax.cfg > $(BUILD)/bad.xml 2> $(BUILD)/bad.err
 	test ! -s $(BUILD)/bad.xml
 	grep -q '^2:6: syntax error' $(BUILD)/bad.err
+
+	! $(CONFIG) < tests/unknown-constant.cfg > $(BUILD)/bad.xml 2> $(BUILD)/bad.err
+	test ! -s $(BUILD)/bad.xml
+	grep -qx '2:3: unknown constant: missing' $(BUILD)/bad.err
 
 clean:
 	rm -rf $(BUILD)
